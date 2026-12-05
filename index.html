@@ -263,7 +263,7 @@ var S = [
  {id:'ayudas', q:'¿A quién ayudas y a qué?', sub:'Marca el tipo de cliente y cuéntanos el resultado en una frase.', label:'A quién ayuda', fields:[
    {t:'multi', id:'cliente', other:true, two:true, opts:['Hombres','Mujeres','Gente que empieza de cero','Gente con poco tiempo','Deportistas','Mayores de 40']},
    {t:'text', id:'resultado', label:'El resultado, en una frase', ph:'Ejemplo: perder grasa sin dejar de comer fuera'} ]},
- {id:'vendes', q:'¿Qué vendes hoy y a cuánto?', sub:'Marca lo que vendas y escribe el precio debajo.', label:'Qué vende', fields:[
+ {id:'vendes', q:'¿Qué vendes hoy y a cuánto?', sub:'Marca lo que vendas y escribe debajo cómo lo cobras.', label:'Qué vende', fields:[
    {t:'multi', id:'vendes', other:true, opts:[
      {v:'Asesoría online', d:'¿Cómo lo cobras? (por mes, por plan…)'},
      {v:'Entrenamiento presencial', d:'¿A cuánto la sesión o el mes?'},
@@ -547,7 +547,7 @@ function renderSummary(){
   var sec = h('section', {'class':'screen'});
   sec.appendChild(h('p', {'class':'num'}, [document.createTextNode('Resumen'), h('span', {text:'último paso'})]));
   sec.appendChild(h('h1', {'class':'q', text:'Repasa tus respuestas'}));
-  sec.appendChild(h('p', {'class':'sub', text: WA_NUM ? 'Si algo no está bien, toca «Editar». Cuando lo tengas, mándanoslo por WhatsApp.' : 'Si algo no está bien, toca «Editar». Cuando lo tengas, copia las respuestas y pégalas en nuestro chat.'}));
+  sec.appendChild(h('p', {'class':'sub', text: NUBE ? 'Si algo no está bien, toca «Editar». Cuando lo tengas, dale a «Enviar» y nos llega directo.' : WA_NUM ? 'Si algo no está bien, toca «Editar». Cuando lo tengas, mándanoslo por WhatsApp.' : 'Si algo no está bien, toca «Editar». Cuando lo tengas, copia las respuestas y pégalas en nuestro chat.'}));
   var list = h('div', {'class':'sum'});
   S.forEach(function(st, i){ if(!st.fields) return;
     var a = answerOf(st);
