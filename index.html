@@ -203,11 +203,11 @@ var S = [
  {id:'historias', q:'Tus historias', sub:'Las historias son la mejor forma de que alguien te escriba. Cuéntanos cómo las usas.', label:'Historias', fields:[
    {t:'area', id:'hist_hoy', label:'Qué subes hoy a historias', ph:'Ejemplo: el entreno del día, alguna encuesta, poco más'},
    {t:'multi', id:'regalo', label:'¿Tienes algo que regalar a cambio de un contacto?', opts:['Una guía','Una rutina','Un plan de comidas','Todavía no tengo nada', ], soloLast:true} ]},
- {id:'drive', q:'Tu carpeta de Drive para los vídeos en bruto', sub:'Ahí subes lo que grabes y nosotros lo cogemos de ahí.', label:'Carpeta de Drive', alert:true, steps:[
-     'Crea una carpeta en Google Drive.',
-     'Compártela como «Cualquier persona con el enlace» y «Lector».',
-     'Copia el enlace y pégalo aquí.'], fields:[
-   {t:'url', id:'drive', label:'Enlace de la carpeta', ph:'https://drive.google.com/drive/folders/…'} ]},
+ {id:'drive', q:'Tu carpeta de Drive ya está creada', sub:'La hemos montado nosotros. Solo necesitamos tu correo de Google para darte acceso.', label:'Correo para tu carpeta de Drive', alert:true, steps:[
+     'Te llega una invitación de Google Drive a ese correo.',
+     'Dentro tienes una carpeta de vídeos en bruto con tres partes: ganchos, cuerpos y CTA.',
+     'Subes ahí lo que grabes y nosotros lo cogemos de ahí.'], fields:[
+   {t:'text', id:'drive', label:'Tu correo de Google', ph:'tucorreo@gmail.com'} ]},
  {id:'aprobar', q:'¿Cómo quieres aprobar lo que se sube?', label:'Cómo aprueba', fields:[
    {t:'single', id:'aprobar', opts:['Lo veo todo antes de que se suba','Subid y yo corrijo sobre la marcha']} ]},
  {id:'nunca', q:'¿Qué NO quieres que salga nunca en tu cuenta?', sub:'Temas, palabras, tipos de vídeo, música… Lo que no va contigo.', label:'Lo que no quiere', fields:[
@@ -333,7 +333,7 @@ function renderStep(st){
   sec.appendChild(h('h1', {'class':'q', id:'qtitle', text: st.q}));
   if(st.sub) sec.appendChild(h('p', {'class':'sub', text: st.sub}));
   if(st.steps) sec.appendChild(h('ol', {'class':'steps'}, st.steps.map(function(s){ return h('li', {text: s}); })));
-  if(st.alert) sec.appendChild(h('div', {'class':'alert', role:'note'}, [h('b', {text:'!'}), h('span', {text:'No nos mandes ninguna contraseña. Solo el enlace de la carpeta.'})]));
+  if(st.alert) sec.appendChild(h('div', {'class':'alert', role:'note'}, [h('b', {text:'!'}), h('span', {text:'No nos mandes ninguna contraseña. Solo el correo.'})]));
   var firstChoice = true;
   st.fields.forEach(function(f){
     var el;
@@ -465,8 +465,8 @@ function valid(){
   }
   if(st.id === 'drive'){
     var v = (A.drive || '').trim(), m = '';
-    if(v && !/^https?:\/\/(drive|docs)\.google\.com\//i.test(v)) m = 'Eso no parece un enlace de Google Drive. Tiene que empezar por https://drive.google.com/';
-    else if(!v && !st._avisado){ st._avisado = true; m = 'Sin la carpeta no podemos empezar. Si aún no la tienes, pulsa otra vez Siguiente y nos la pasas después.'; }
+    if(v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) m = 'Eso no parece un correo. Ejemplo: tucorreo@gmail.com';
+    else if(!v && !st._avisado){ st._avisado = true; m = 'Sin tu correo no te podemos abrir la carpeta. Si prefieres dárnoslo después, pulsa otra vez Siguiente.'; }
     if(m){
       var d = document.getElementById('err_drive');
       if(!d){ d = document.createElement('p'); d.id = 'err_drive'; d.setAttribute('role', 'alert'); d.style.cssText = 'color:#ff8a8a;margin:10px 0 0;font-size:15px'; var i = main.querySelector('input'); if(i && i.parentNode) i.parentNode.appendChild(d); else main.appendChild(d); }
