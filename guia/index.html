@@ -225,7 +225,7 @@ PASOS.forEach(function (p, i) {
   var li = document.createElement('li');
   li.className = 'paso'; li.id = 'paso-' + (i + 1);
   var cap = p.img
-    ? '<div><a class="captura" href="' + p.img + '" target="_blank" rel="noopener" aria-label="Ver captura en grande"><img src="' + p.img + '" alt="' + p.alt + '" width="' + p.w + '" height="' + p.h + '" loading="eager" decoding="async">' +
+    ? '<div><a class="captura" href="' + p.img + '" target="_blank" rel="noopener" aria-label="Ver captura en grande"><img src="' + p.img + '" alt="' + p.alt + '" width="' + p.w + '" height="' + p.h + '" loading="eager">' +
       (p.x != null ? '<span class="marca" style="left:' + p.x + '%;top:' + p.y + '%"><span class="aro"></span><span class="flecha">' + FLECHA + '</span></span>' : '') + '</a><p class="toca">Toca la captura para verla en grande.</p></div>'
     : '<p class="sin">' + (p.sin || 'Esta pantalla depende de tu cuenta.') + '</p>';
   li.innerHTML = '<div class="texto"><div class="paso-num"><b>' + (i + 1) + '</b><span>Paso ' + (i + 1) + ' de ' + (PASOS.length + 1) + '</span></div><h2>' + p.t + '</h2>' + (p.ojo ? '<p class="ojo">' + p.ojo + '</p>' : '') + '</div>' + cap;
