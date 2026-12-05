@@ -49,12 +49,12 @@ h1{margin-top:8px;font:400 clamp(44px,9vw,76px)/.92 var(--f-hero);letter-spacing
 .paso .ojo{margin-top:6px;font-size:15px;color:var(--mute)}
 .captura{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line-2);background:var(--bg-3)}
 .captura{display:block;max-width:560px}.captura img{width:100%;height:auto}
-.marca{position:absolute;width:5.5%;min-width:24px;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.marca{position:absolute;left:var(--x);top:var(--y);width:5.5%;min-width:24px;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
 .aro{position:absolute;inset:0;border:3px solid var(--acc);border-radius:50%}
 .flecha{position:absolute;left:50%;bottom:100%;width:90%;aspect-ratio:1;transform:translateX(-50%);filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
 .flecha svg{width:100%;height:100%;display:block}
-.toca{display:none;margin-top:8px;font-size:13px;color:var(--dim)}
-@media (max-width:879px){.toca{display:block}}
+.captura picture,.captura img{display:block;width:100%;height:auto}
+@media (max-width:600px){.marca{left:var(--mx);top:var(--my);width:7.5%}}
 @media (prefers-reduced-motion:no-preference){.aro{animation:latido 1.8s var(--ease) infinite}@keyframes latido{0%{box-shadow:0 0 0 0 rgba(0,245,192,.55)}70%{box-shadow:0 0 0 14px rgba(0,245,192,0)}100%{box-shadow:0 0 0 0 rgba(0,245,192,0)}}}
 .final{text-align:left}
 .boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font:800 17px/1 var(--f-ui);text-decoration:none}
@@ -94,8 +94,8 @@ h1{margin-top:8px;font:400 clamp(44px,9vw,76px)/.92 var(--f-hero);letter-spacing
 var PASOS = [
 {
 "img": "img/01_inicio.webp",
-"x": 6.4,
-"y": 73.0,
+"d": [[6.4, 73.0]],
+"m": [[9.0, 64.0]],
 "t": "Entra en instagram.com desde el ordenador y pulsa «Más»",
 "ojo": "Abajo a la izquierda, las tres rayas.",
 "alt": "Inicio de Instagram con el botón Más",
@@ -104,8 +104,8 @@ var PASOS = [
 },
 {
 "img": "img/02_mas.webp",
-"x": 19.5,
-"y": 33.8,
+"d": [[40.7, 33.8]],
+"m": [[50.0, 50.0]],
 "t": "Pulsa «Configuración»",
 "alt": "Menú Más con Configuración",
 "w": 560,
@@ -113,8 +113,8 @@ var PASOS = [
 },
 {
 "img": "img/03_config.webp",
-"x": 31.2,
-"y": 46.2,
+"d": [[52.9, 42.5]],
+"m": [[49.0, 53.3]],
 "t": "Pulsa «Cuenta de Meta»",
 "ojo": "En algunas cuentas sale como «Centro de cuentas». Es lo mismo.",
 "alt": "Configuración con Cuenta de Meta",
@@ -123,8 +123,8 @@ var PASOS = [
 },
 {
 "img": "img/04_cuenta_meta.webp",
-"x": 46.4,
-"y": 50.0,
+"d": [[71.1, 50.0]],
+"m": [[74.5, 50.0]],
 "t": "Pulsa «Tu información y tus permisos»",
 "alt": "Cuenta de Meta con Tu información y tus permisos",
 "w": 560,
@@ -132,8 +132,8 @@ var PASOS = [
 },
 {
 "img": "img/05_tu_info.webp",
-"x": 50.0,
-"y": 50.0,
+"d": [[41.1, 50.0]],
+"m": [[57.5, 50.0]],
 "t": "Pulsa «Exportar tu información»",
 "ojo": "En algunas cuentas pone «Descargar tu información».",
 "alt": "Tu información y tus permisos con Exportar tu información",
@@ -142,8 +142,8 @@ var PASOS = [
 },
 {
 "img": "img/06_exportar.webp",
-"x": 50.0,
-"y": 50.0,
+"d": [[83.4, 50.0]],
+"m": [[95.0, 13.7]],
 "t": "Pulsa «Crear exportación»",
 "alt": "Ventana Exportar tu información",
 "w": 560,
@@ -151,8 +151,8 @@ var PASOS = [
 },
 {
 "img": "img/07_perfil.webp",
-"x": 50.0,
-"y": 50.0,
+"d": [[50.0, 50.0]],
+"m": [[72.0, 50.0]],
 "t": "Elige tu cuenta de Instagram",
 "ojo": "La que lleva el logo de Instagram y tu nombre de usuario. La de WhatsApp no.",
 "alt": "Elegir perfil",
@@ -161,8 +161,8 @@ var PASOS = [
 },
 {
 "img": "img/08_destino.webp",
-"x": 50.0,
-"y": 50.0,
+"d": [[88.4, 59.0]],
+"m": [[57.5, 50.0]],
 "t": "Pulsa «Exportar al dispositivo»",
 "alt": "Elegir dónde exportar",
 "w": 560,
@@ -170,8 +170,8 @@ var PASOS = [
 },
 {
 "img": "img/09_confirmar.webp",
-"x": 50.0,
-"y": 50.0,
+"d": [[50.0, 50.0]],
+"m": [[72.0, 50.0]],
 "t": "Pulsa «Intervalo de fechas»",
 "ojo": "Viene puesto «El año pasado». Lo cambiamos para bajar todo.",
 "alt": "Confirmar exportación con Intervalo de fechas",
@@ -180,8 +180,8 @@ var PASOS = [
 },
 {
 "img": "img/11_fechas.webp",
-"x": 95.0,
-"y": 50.0,
+"d": [[95.0, 38.0], [83.4, 86.0]],
+"m": [[63.8, 19.3], [88.8, 88.0]],
 "t": "Marca «Cualquier fecha» y pulsa «Guardar»",
 "alt": "Intervalo de fechas con Cualquier fecha",
 "w": 560,
@@ -189,8 +189,8 @@ var PASOS = [
 },
 {
 "img": "img/12_calidad.webp",
-"x": 95.0,
-"y": 50.0,
+"d": [[95.2, 40.0], [83.4, 88.5]],
+"m": [[53.8, 11.3], [88.8, 76.0]],
 "t": "Pulsa «Calidad del contenido multimedia», marca «Calidad más alta» y pulsa «Guardar»",
 "ojo": "Así tus vídeos llegan con buena calidad.",
 "alt": "Calidad del contenido multimedia",
@@ -199,8 +199,8 @@ var PASOS = [
 },
 {
 "img": "img/13_listo.webp",
-"x": 50.0,
-"y": 88.0,
+"d": [[83.6, 88.0]],
+"m": [[93.2, 75.7]],
 "t": "Comprueba y pulsa «Iniciar exportación»",
 "ojo": "Tiene que poner «Cualquier fecha», «HTML» y «Calidad más alta».",
 "alt": "Confirmar exportación lista",
@@ -221,9 +221,12 @@ var FLECHA = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44 L10 26
 PASOS.forEach(function (p, i) {
   var li = document.createElement('li');
   li.className = 'paso'; li.id = 'paso-' + (i + 1);
+  var marcas = p.d ? p.d.map(function (d, j) {
+    var m = p.m[j];
+    return '<span class="marca" style="--x:' + d[0] + '%;--y:' + d[1] + '%;--mx:' + m[0] + '%;--my:' + m[1] + '%"><span class="aro"></span><span class="flecha">' + FLECHA + '</span></span>';
+  }).join('') : '';
   var cap = p.img
-    ? '<div><a class="captura" href="' + p.img + '" target="_blank" rel="noopener" aria-label="Ver captura en grande"><img src="' + p.img + '" alt="' + p.alt + '" width="' + p.w + '" height="' + p.h + '" loading="eager">' +
-      (p.x != null ? '<span class="marca" style="left:' + p.x + '%;top:' + p.y + '%"><span class="aro"></span><span class="flecha">' + FLECHA + '</span></span>' : '') + '</a><p class="toca">Toca la captura para verla en grande.</p></div>'
+    ? '<div class="captura"><picture><source media="(max-width:600px)" srcset="' + p.img.replace('.webp', '_m.webp') + '" width="400" height="300"><img src="' + p.img + '" alt="' + p.alt + '" width="' + p.w + '" height="' + p.h + '" loading="eager"></picture>' + marcas + '</div>'
     : '<p class="sin">' + (p.sin || 'Esta pantalla depende de tu cuenta.') + '</p>';
   li.innerHTML = '<div class="texto"><div class="paso-num"><b>' + (i + 1) + '</b><span>Paso ' + (i + 1) + ' de ' + (PASOS.length + 1) + '</span></div><h2>' + p.t + '</h2>' + (p.ojo ? '<p class="ojo">' + p.ojo + '</p>' : '') + '</div>' + cap;
   ol.appendChild(li);
